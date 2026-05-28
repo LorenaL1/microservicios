@@ -1,6 +1,7 @@
 package org.ledezma.springcloud.msvc.usuarios.services;
 
 import lombok.RequiredArgsConstructor;
+import org.ledezma.springcloud.msvc.usuarios.clients.CursoClienteRest;
 import org.ledezma.springcloud.msvc.usuarios.models.entity.Usuario;
 import org.ledezma.springcloud.msvc.usuarios.repositories.UsuarioRepository;
 import org.springframework.stereotype.Service;
@@ -13,6 +14,7 @@ import java.util.Optional;
 public class UsuarioServiceImpl implements UsuarioService{
 
     private final UsuarioRepository repository;
+    private final CursoClienteRest clienteRest;
 
     @Override
     @Transactional(readOnly = true)
@@ -36,6 +38,13 @@ public class UsuarioServiceImpl implements UsuarioService{
     @Transactional
     public void eliminar(Long id) {
         repository.deleteById(id);
+        clienteRest.eliminarCursoUsuarioPorId(id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Usuario> listarPorIds(Iterable<Long> ids) {
+        return (List<Usuario>) repository.findAllById(ids);
     }
 
     @Override
